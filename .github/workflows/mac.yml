@@ -1,0 +1,22 @@
+name: Validate DRUM DNA on Apple Silicon
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and validate the app, engine, VST3 and AU
+        run: |
+          test "$(uname -m)" = arm64
+          xcodebuild -version
+          ./scripts/mac.sh
+      - name: Register and validate the instrument on the disposable runner
+        run: |
+          mkdir -p "$HOME/Library/Audio/Plug-Ins/Components"
+          ditto build-mac/Release/DrumDNAUnit.component "$HOME/Library/Audio/Plug-Ins/Components/DrumDNAUnit.component"
+          auval -v aumu DnA1 RgMs
