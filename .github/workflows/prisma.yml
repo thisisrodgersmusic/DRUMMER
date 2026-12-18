@@ -1,0 +1,22 @@
+name: Prisma standalone
+on:
+  push:
+    paths: ['Prisma/**', '.github/workflows/prisma.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: ./Prisma/build.sh
+      - run: ./Prisma/test.sh
+      - run: ditto -c -k --keepParent Prisma/build/Prisma.app Prisma-arm64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Prisma-macOS
+          path: Prisma-arm64.zip

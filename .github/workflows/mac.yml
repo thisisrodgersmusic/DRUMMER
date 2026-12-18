@@ -1,5 +1,8 @@
 name: Validate DRUM DNA on Apple Silicon
-on: [push, workflow_dispatch]
+on:
+  push:
+    paths-ignore: ['Prisma/**', '.github/workflows/prisma.yml']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
