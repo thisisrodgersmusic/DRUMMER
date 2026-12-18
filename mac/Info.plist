@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>music.rodgers.drumdna.au</string>
+<key>CFBundleExecutable</key><string>DrumDNAUnit</string>
+<key>CFBundleName</key><string>DRUM DNA</string>
+<key>CFBundlePackageType</key><string>BNDL</string>
+<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>AudioComponents</key><array><dict>
+<key>type</key><string>aumu</string>
+<key>subtype</key><string>DnA1</string>
+<key>manufacturer</key><string>RgMs</string>
+<key>name</key><string>Rodgers Music: DRUM DNA</string>
+<key>description</key><string>DRUM DNA Sampler</string>
+<key>version</key><integer>256</integer>
+<key>factoryFunction</key><string>DNAUnitFactory</string>
+</dict></array></dict></plist>
