@@ -69,7 +69,7 @@ enum Engine {
             CGImageDestinationAddImage(writer, frame, nil)
             guard CGImageDestinationFinalize(writer) else { throw Problem("Error al escribir HEIC.") }
         } else {
-            let tool = Bundle.main.bundleURL.appendingPathComponent("Contents/Helpers/ffmpeg")
+            let tool = Bundle.main.executableURL!.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Helpers/ffmpeg")
             let process = Process()
             process.executableURL = tool
             process.arguments = r.arguments(source, tmp)

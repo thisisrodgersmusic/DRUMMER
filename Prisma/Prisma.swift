@@ -18,7 +18,7 @@ struct Block: ButtonStyle {
     }
 }
 
-struct Desk: View {
+@MainActor struct Desk: View {
     @StateObject var s = Studio()
     @AppStorage("skin") var skin = "Color"
     @State private var hover = false

@@ -15,7 +15,8 @@ struct Item: Identifiable {
     @Published var selected: UUID?
     @Published var recipe = Recipe()
     @Published var folder = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask)[0]
-    @Published var link = "", notice = "Listo"
+    @Published var link = ""
+    @Published var notice = "Listo"
     @Published var busy = false
     @Published var player: AVPlayer?
     @Published var image: NSImage?
