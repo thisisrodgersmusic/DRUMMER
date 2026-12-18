@@ -12,6 +12,6 @@ chmod +x "$app/Helpers/ffmpeg"
 codesign --force --sign - "$app/Helpers/ffmpeg"
 "$app/Helpers/ffmpeg" -L > "$app/Resources/FFmpeg.txt"
 cp Info.plist "$app/"
-swiftc -O -swift-version 5 -target arm64-apple-macos13.0 Engine.swift Studio.swift Prisma.swift -o "$app/MacOS/Prisma"
+swiftc -O -Xfrontend -diagnostic-style=llvm -swift-version 5 -target arm64-apple-macos13.0 Engine.swift Studio.swift Prisma.swift -o "$app/MacOS/Prisma"
 codesign --force --sign - build/Prisma.app
 codesign --verify --deep --strict build/Prisma.app
